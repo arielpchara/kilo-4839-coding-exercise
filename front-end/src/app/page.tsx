@@ -1,7 +1,9 @@
+import { CollegeReviewFinder } from "./components/CollegeReviewFinder/CollegeReviewFinder";
+
 export default function Home() {
   return (
-    <div>
-      <h1>Hello World</h1>
+    <div className="container">
+      <CollegeReviewFinder />
     </div>
   );
 }

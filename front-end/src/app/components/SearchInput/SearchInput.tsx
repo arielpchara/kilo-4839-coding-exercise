@@ -1,0 +1,30 @@
+import "./search-input.css";
+
+interface Props extends React.ComponentPropsWithoutRef<"input"> {
+  isLoading?: boolean;
+  onClear?: () => void;
+}
+
+export function SearchInput({ isLoading, onClear, ...props }: Props) {
+  return (
+    <div className="search-input">
+      <input {...props} />
+      {props.value && (
+        <div className="search-input_clear" onClick={() => onClear?.()}>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="#000000"
+              d="m7.05 5.636l4.95 4.95l4.95-4.95l1.414 1.414l-4.95 4.95l4.95 4.95l-1.415 1.414l-4.95-4.95l-4.949 4.95l-1.414-1.414l4.95-4.95l-4.95-4.95L7.05 5.636Z"
+            ></path>
+          </svg>
+        </div>
+      )}
+      {isLoading && <div className="search-input_loader"></div>}
+    </div>
+  );
+}

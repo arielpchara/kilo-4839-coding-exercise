@@ -1,0 +1,42 @@
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.search-input input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  position: relative;
+}
+
+.search-input_loader {
+  position: absolute;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #ccc;
+  top: calc(50% - 10px);
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  opacity: 0.5;
+}
+
+.search-input_clear {
+  position: absolute;
+  right: 10px;
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}

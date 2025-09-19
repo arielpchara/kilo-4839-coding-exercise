@@ -1,0 +1,20 @@
+services:
+  backend:
+    build: ./back-end
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./back-end:/app
+    working_dir: /app
+    command: ./start.sh
+  frontend:
+    image: node:20
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./front-end:/app
+      - node_modules:/app/node_modules
+    working_dir: /app
+    command: ./start.sh
+volumes:
+  node_modules: {}

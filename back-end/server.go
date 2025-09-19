@@ -1,7 +1,10 @@
 package main
 
 import (
+	"encoding/json"
 	"net/http"
+	"sort"
+	"strings"
 )
 
 // Server represents the HTTP server for our application
@@ -16,6 +19,13 @@ func NewServer(reviewsData *ReviewsData) *Server {
 		Router:      http.NewServeMux(),
 		ReviewsData: reviewsData,
 	}
+
+	data, err := loadReviews()
+	if err != nil {
+		server.ReviewsData = &ReviewsData{Reviews: map[string][]Review{}}
+	}
+
+	server.ReviewsData = data
 
 	// Register routes
 	server.Router.HandleFunc("/autocomplete", server.handleAutocomplete)
@@ -34,8 +44,24 @@ func (s *Server) handleAutocomplete(w http.ResponseWriter, r *http.Request) {
 	// This should search through the colleges in ReviewsData
 	// and return matches based on the query string
 
+	query := r.URL.Query().Get("q")
+	matches := []College{}
+	for _, college := range s.ReviewsData.Colleges {
+		if strings.HasPrefix(strings.ToLower(college.Name), strings.ToLower(query)) {
+			matches = append(matches, college)
+		}
+	}
+
+	sort.Sort(ByCollegeName(matches))
+
+	response, err := json.Marshal(matches)
+	if err != nil {
+		w.Write([]byte(`[]`))
+		return
+	}
+
 	// Write a simple 200 OK with empty JSON response for now
-	w.Write([]byte("{}"))
+	w.Write(response)
 }
 
 // handleGetReviews handles the reviews endpoint
@@ -48,6 +74,26 @@ func (s *Server) handleGetReviews(w http.ResponseWriter, r *http.Request) {
 	// This should retrieve reviews for a specific college
 	// and return them in the response
 
+	collegeUuid := r.URL.Query().Get("college")
+
+	if collegeUuid == "" {
+		w.Write([]byte(`[]`))
+		return
+	}
+
+	reviews, ok := s.ReviewsData.Reviews[collegeUuid]
+
+	if !ok {
+		w.Write([]byte(`[]`))
+		return
+	}
+
+	response, err := json.Marshal(reviews)
+	if err != nil {
+		w.Write([]byte(`[]`))
+		return
+	}
+
 	// Write a simple 200 OK with empty JSON response for now
-	w.Write([]byte("{}"))
+	w.Write(response)
 }
